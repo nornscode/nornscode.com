@@ -281,18 +281,6 @@ code {
   border-top: 1px solid var(--line);
 }
 
-.stats {
-  width: 100%;
-  border-collapse: collapse;
-  border-bottom: 1px solid var(--line);
-  text-align: left;
-}
-
-.stats th, .stats td {
-  border-top: 1px solid var(--line);
-  padding: 0.5rem 1rem;
-}
-
 .screenshot img {
   display: block;
   width: 100%;
@@ -472,17 +460,6 @@ pre.panel {
 
 .install__copy.is-copied .install__copy-done {
   display: inline;
-}
-
-.stats th {
-  padding-inline-start: 0;
-  font-weight: 400;
-}
-
-.stats td {
-  padding-inline-end: 0;
-  text-align: right;
-  font-variant-numeric: tabular-nums;
 }
 
 .examples {
