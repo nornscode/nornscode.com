@@ -104,7 +104,7 @@ code {
   margin-inline: auto;
 }
 
-.hero--home > .wrap, .content {
+.hero--home h1, .content {
   max-width: 50rem;
 }
 
@@ -815,4 +815,8 @@ pre.panel {
   .examples {
     grid-template-columns: 1fr;
   }
+}
+
+.run-trace--standalone {
+  margin-block: 1.5rem;
 }

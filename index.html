@@ -137,22 +137,6 @@
             <a class="primary" href="#setup-heading">Quickstart</a>
             <a href="https://github.com/nornscode/norns">View on GitHub</a>
           </div>
-          <figure class="panel run-trace" data-reminder-demo>
-            <figcaption>
-              <strong>Run 198 · Schedule a payment</strong>
-              <span>Example run, shown at accelerated speed</span>
-            </figcaption>
-            <ol aria-label="Run events">
-              <li data-reminder-step><code>Day 1</code><span>Run 198 starts. Norns saves a timer for three weeks from now.</span></li>
-              <li data-reminder-step><code>+3 weeks</code><span>The timer fires. The agent wakes and requests a payment.</span></li>
-              <li data-reminder-step><code>Worker A</code><span>The payment service accepts the charge. The worker crashes before reporting the result.</span></li>
-              <li data-reminder-step><code>Worker B</code><span>A new worker connects. Norns resends the pending tool call with the same idempotency key.</span></li>
-              <li data-reminder-step><code>Complete</code><span>The payment service returns the original receipt. Norns records it. One charge, one completed run.</span></li>
-            </ol>
-            <div class="panel-foot reminder__controls" hidden>
-              <button type="button" data-reminder-play>Replay</button>
-            </div>
-          </figure>
         </div>
       </section>
 
@@ -260,6 +244,22 @@ uv run my-agent-worker</code></pre>
             <li>Your worker runs the tool. Norns logs the result and reuses the same idempotency key on retries.</li>
             <li>After a restart or a long wait for a timer or reply, the run resumes from its last checkpoint.</li>
           </ol>
+            <figure class="panel run-trace run-trace--standalone" data-reminder-demo>
+              <figcaption>
+                <strong>Run 198 · Schedule a payment</strong>
+                <span>Example run, shown at accelerated speed</span>
+              </figcaption>
+              <ol aria-label="Run events">
+                <li data-reminder-step><code>Day 1</code><span>Run 198 starts. Norns saves a timer for three weeks from now.</span></li>
+                <li data-reminder-step><code>+3 weeks</code><span>The timer fires. The agent wakes and requests a payment.</span></li>
+                <li data-reminder-step><code>Worker A</code><span>The payment service accepts the charge. The worker crashes before reporting the result.</span></li>
+                <li data-reminder-step><code>Worker B</code><span>A new worker connects. Norns resends the pending tool call with the same idempotency key.</span></li>
+                <li data-reminder-step><code>Complete</code><span>The payment service returns the original receipt. Norns records it. One charge, one completed run.</span></li>
+              </ol>
+              <div class="panel-foot reminder__controls" hidden>
+                <button type="button" data-reminder-play>Replay</button>
+              </div>
+            </figure>
           <a href="https://github.com/nornscode/norns/blob/main/docs/architecture.md">Read the architecture</a>
         </div>
       </section>
