@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Norns — The runtime for long-lived agents</title>
+    <title>Norns — The platform for persistent agents</title>
     <meta
       name="description"
-      content="Norns is the open-source runtime for long-lived agents. Runs can wait for timers or replies and resume after workers disconnect or the runtime restarts."
+      content="Norns is an open-source platform for persistent agents. Runs can wait for timers or replies and resume after workers disconnect or the runtime restarts."
     />
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)" />
@@ -41,31 +41,31 @@
     <meta property="og:site_name" content="Norns" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://nornscode.com/" />
-    <meta property="og:title" content="Norns — The runtime for long-lived agents" />
+    <meta property="og:title" content="Norns — The platform for persistent agents" />
     <meta
       property="og:description"
-      content="Norns is the open-source runtime for long-lived agents. Runs can wait for timers or replies and resume after workers disconnect or the runtime restarts."
+      content="Norns is an open-source platform for persistent agents. Runs can wait for timers or replies and resume after workers disconnect or the runtime restarts."
     />
-    <meta property="og:image" content="https://nornscode.com/assets/og.png?v=2" />
-    <meta property="og:image:secure_url" content="https://nornscode.com/assets/og.png?v=2" />
+    <meta property="og:image" content="https://nornscode.com/assets/og.png?v=3" />
+    <meta property="og:image:secure_url" content="https://nornscode.com/assets/og.png?v=3" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta
       property="og:image:alt"
-      content="Norns: the runtime for long-lived agents. Durable, open source, polyglot, BYOC, human-in-the-loop, sub-agents."
+      content="Norns: the platform for persistent agents. Durable, open source, polyglot, BYOC, human-in-the-loop, sub-agents."
     />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Norns — The runtime for long-lived agents" />
+    <meta name="twitter:title" content="Norns — The platform for persistent agents" />
     <meta
       name="twitter:description"
-      content="Norns is the open-source runtime for long-lived agents. Runs can wait for timers or replies and resume after workers disconnect or the runtime restarts."
+      content="Norns is an open-source platform for persistent agents. Runs can wait for timers or replies and resume after workers disconnect or the runtime restarts."
     />
-    <meta name="twitter:image" content="https://nornscode.com/assets/og.png?v=2" />
+    <meta name="twitter:image" content="https://nornscode.com/assets/og.png?v=3" />
     <meta
       name="twitter:image:alt"
-      content="Norns: the runtime for long-lived agents. Durable, open source, polyglot, BYOC, human-in-the-loop, sub-agents."
+      content="Norns: the platform for persistent agents. Durable, open source, polyglot, BYOC, human-in-the-loop, sub-agents."
     />
 
     <link rel="icon" href="/assets/norns-logo.png" type="image/png" />
@@ -124,36 +124,21 @@
     </header>
 
     <main id="main">
-      <section class="hero hero--home">
-        <div class="wrap">
-          <h1>Norns is the runtime for long-lived agents.</h1>
+      <section class="wrap hero hero--home">
+        <div>
+          <h1>Norns is the platform for persistent agents.</h1>
           <p class="lede">
-            Each agent run in Norns is backed by a durable event log. Runs can last
-            for months and survive restarts and crashes, making them ideal for
-            critical agentic workloads.
+            Every run is backed by a durable event log. Runs can last for months,
+            wait for timers or replies without using compute, and resume after a
+            restart or crash.
           </p>
-          <p class="hero__workers">Your workers make the model calls, run the tools, and store the keys. Norns orchestrates.</p>
           <div class="links">
-            <a class="primary" href="#setup-heading">Quickstart</a>
+            <a class="primary" href="#setup-heading">Get started</a>
             <a href="https://github.com/nornscode/norns">View on GitHub</a>
           </div>
-          <figure class="panel run-trace" data-reminder-demo>
-            <figcaption>
-              <strong>Run 198 · Schedule a payment</strong>
-              <span>Example run, shown at accelerated speed</span>
-            </figcaption>
-            <ol aria-label="Run events">
-              <li data-reminder-step><code>Day 1</code><span>Run 198 starts. Norns saves a timer for three weeks from now.</span></li>
-              <li data-reminder-step><code>+3 weeks</code><span>The timer fires. The agent wakes and requests a payment.</span></li>
-              <li data-reminder-step><code>Worker A</code><span>The payment service accepts the charge. The worker crashes before reporting the result.</span></li>
-              <li data-reminder-step><code>Worker B</code><span>A new worker connects. Norns resends the pending tool call with the same idempotency key.</span></li>
-              <li data-reminder-step><code>Complete</code><span>The payment service returns the original receipt. Norns records it. One charge, one completed run.</span></li>
-            </ol>
-            <div class="panel-foot reminder__controls" hidden>
-              <button type="button" data-reminder-play>Replay</button>
-            </div>
-          </figure>
         </div>
+
+        <canvas class="hero__roots" data-roots aria-hidden="true"></canvas>
       </section>
 
       <section class="section" id="split" aria-labelledby="split-heading">
@@ -226,41 +211,43 @@
         </div>
       </section>
 
-      <section class="section" aria-labelledby="setup-heading">
+      <section class="section" id="deploy" aria-labelledby="setup-heading">
         <div class="wrap content">
-          <h2 id="setup-heading">Run an agent locally</h2>
-          <p>Use Homebrew to install the CLI and uv to run the Python worker.</p>
-          <div class="panel setup">
-            <pre><code id="setup-commands">brew install nornscode/tap/nornsctl
+          <h2 id="setup-heading">Managed or self-hosted</h2>
+          <p>You can run Norns on your own servers or use Norns Cloud.</p>
+          <div class="deploy">
+            <article class="panel deploy__option">
+              <h3>Norns Cloud</h3>
+              <p>We run the Norns server and database for you. Norns Cloud is in early access.</p>
+              <div class="links">
+                <a class="primary" href="https://cloud.nornscode.com/">Join the waitlist</a>
+              </div>
+              <p class="deploy__note">Sign in to join. We will contact you when your account is ready.</p>
+            </article>
+            <article class="panel deploy__option">
+              <h3>Self-hosted</h3>
+              <p>MIT licensed. Runs as a single node with Postgres. To try it locally:</p>
+              <div class="panel setup">
+                <pre><code id="setup-commands">brew install nornscode/tap/nornsctl
 nornsctl dev
 nornsctl new my-agent
 cd my-agent
 uv sync
 uv run my-agent-worker</code></pre>
-            <button class="install__copy" type="button" data-copy-target="#setup-commands" aria-label="Copy setup commands">
-              <span class="install__copy-default" aria-hidden="true">Copy</span>
-              <span class="install__copy-done" aria-hidden="true">Copied</span>
-            </button>
+                <button class="install__copy" type="button" data-copy-target="#setup-commands" aria-label="Copy setup commands">
+                  <span class="install__copy-default" aria-hidden="true">Copy</span>
+                  <span class="install__copy-done" aria-hidden="true">Copied</span>
+                </button>
+              </div>
+              <div class="links">
+                <a href="https://github.com/nornscode/norns#get-started">Full quickstart</a>
+                <a href="https://github.com/nornscode/norns#self-hosting-accounts-and-keys">Self-hosting</a>
+                <a href="https://github.com/nornscode/norns-hello-agent">Hello agent</a>
+                <a href="https://github.com/nornscode/norns-sdk-python">Python SDK</a>
+                <a href="https://github.com/nornscode/nornsctl">CLI reference</a>
+              </div>
+            </article>
           </div>
-          <p>Once the worker connects, the <a href="https://github.com/nornscode/norns-hello-agent">Hello agent example</a> shows how to send a message and inspect the run.</p>
-          <div class="links">
-            <a href="https://github.com/nornscode/norns#get-started">Full quickstart</a>
-            <a href="https://github.com/nornscode/norns-sdk-python">Python SDK</a>
-            <a href="https://github.com/nornscode/norns-sdk-elixir">Elixir SDK</a>
-            <a href="https://github.com/nornscode/nornsctl">CLI reference</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="system-heading" aria-labelledby="architecture-heading">
-        <div class="wrap content">
-          <h2 id="architecture-heading">How runs survive</h2>
-          <ol class="run-steps" id="log-heading">
-            <li>Norns saves each message to the run’s durable event log.</li>
-            <li>Your worker runs the tool. Norns logs the result and reuses the same idempotency key on retries.</li>
-            <li>After a restart or a long wait for a timer or reply, the run resumes from its last checkpoint.</li>
-          </ol>
-          <a href="https://github.com/nornscode/norns/blob/main/docs/architecture.md">Read the architecture</a>
         </div>
       </section>
 
@@ -275,6 +262,10 @@ uv run my-agent-worker</code></pre>
             <article>
               <h3><a href="/fulla/">Fulla</a></h3>
               <p>A personal assistant that remembers what matters and follows up in chat.</p>
+            </article>
+            <article>
+              <h3><a href="https://goodhype.ai">GoodHype</a></h3>
+              <p>Coaches people on X to grow their audience and engagement.</p>
             </article>
           </div>
         </div>
