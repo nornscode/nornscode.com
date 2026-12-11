@@ -128,11 +128,10 @@
         <div class="wrap">
           <h1>Norns is the platform for persistent agents.</h1>
           <p class="lede">
-            Each agent run in Norns is backed by a durable event log. Runs can last
-            for months, wait for timers or replies without using compute, and
-            continue where they left off after a restart or crash.
+            Every run is backed by a durable event log. Runs can last for months,
+            wait for timers or replies without using compute, and resume after a
+            restart or crash.
           </p>
-          <p class="hero__workers">Your workers, written in any language and running in your infrastructure, make the model calls, run the tools, and store the keys. Norns orchestrates.</p>
           <div class="links">
             <a class="primary" href="#setup-heading">Get started</a>
             <a href="https://github.com/nornscode/norns">View on GitHub</a>
@@ -217,16 +216,15 @@
           <div class="deploy">
             <article class="panel deploy__option">
               <h3>Norns Cloud</h3>
-              <p>We run the Norns server and its Postgres database. Your workers connect to it over an outbound WebSocket, and you use the same API, SDKs, and dashboard.</p>
-              <p>Norns Cloud is in early access.</p>
+              <p>We run the Norns server and database for you. Norns Cloud is in early access.</p>
               <div class="links">
                 <a class="primary" href="https://cloud.nornscode.com/">Join the waitlist</a>
               </div>
-              <p class="deploy__note">Sign in with Google, GitHub, or email to join. We will contact you when your account is ready.</p>
+              <p class="deploy__note">Sign in to join. We will contact you when your account is ready.</p>
             </article>
             <article class="panel deploy__option">
               <h3>Self-hosted</h3>
-              <p>Norns is open source under the MIT license and runs as a single node backed by Postgres. To try it locally, install the CLI with Homebrew and run the Python worker with uv.</p>
+              <p>MIT licensed. Runs as a single node with Postgres. To try it locally:</p>
               <div class="panel setup">
                 <pre><code id="setup-commands">brew install nornscode/tap/nornsctl
 nornsctl dev
@@ -239,10 +237,10 @@ uv run my-agent-worker</code></pre>
                   <span class="install__copy-done" aria-hidden="true">Copied</span>
                 </button>
               </div>
-              <p>Once the worker connects, the <a href="https://github.com/nornscode/norns-hello-agent">Hello agent example</a> shows how to send a message and inspect the run.</p>
               <div class="links">
                 <a href="https://github.com/nornscode/norns#get-started">Full quickstart</a>
                 <a href="https://github.com/nornscode/norns#self-hosting-accounts-and-keys">Self-hosting</a>
+                <a href="https://github.com/nornscode/norns-hello-agent">Hello agent</a>
                 <a href="https://github.com/nornscode/norns-sdk-python">Python SDK</a>
                 <a href="https://github.com/nornscode/nornsctl">CLI reference</a>
               </div>
@@ -262,6 +260,10 @@ uv run my-agent-worker</code></pre>
             <article>
               <h3><a href="/fulla/">Fulla</a></h3>
               <p>A personal assistant that remembers what matters and follows up in chat.</p>
+            </article>
+            <article>
+              <h3><a href="https://goodhype.ai">GoodHype</a></h3>
+              <p>Coaches people on X to grow their audience and engagement.</p>
             </article>
           </div>
         </div>
