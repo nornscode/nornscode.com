@@ -104,8 +104,14 @@ code {
   margin-inline: auto;
 }
 
-.hero--home .run-trace {
-  margin-top: 0;
+.hero--home {
+  align-items: center;
+}
+
+.hero__roots {
+  display: block;
+  width: 100%;
+  height: clamp(18rem, 34vw, 28rem);
 }
 
 .nav, .section, .footer {

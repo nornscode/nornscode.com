@@ -138,22 +138,7 @@
           </div>
         </div>
 
-        <figure class="panel run-trace" data-reminder-demo>
-          <figcaption>
-            <strong>Run 198 · Schedule a payment</strong>
-            <span>Example run, shown at accelerated speed</span>
-          </figcaption>
-          <ol aria-label="Run events">
-            <li data-reminder-step><code>Day 1</code><span>Run 198 starts. Norns saves a timer for three weeks from now.</span></li>
-            <li data-reminder-step><code>+3 weeks</code><span>The timer fires. The agent wakes and requests a payment.</span></li>
-            <li data-reminder-step><code>Worker A</code><span>The payment service accepts the charge. The worker crashes before reporting the result.</span></li>
-            <li data-reminder-step><code>Worker B</code><span>A new worker connects. Norns resends the pending tool call with the same idempotency key.</span></li>
-            <li data-reminder-step><code>Complete</code><span>The payment service returns the original receipt. Norns records it. One charge, one completed run.</span></li>
-          </ol>
-          <div class="panel-foot reminder__controls" hidden>
-            <button type="button" data-reminder-play>Replay</button>
-          </div>
-        </figure>
+        <canvas class="hero__roots" data-roots aria-hidden="true"></canvas>
       </section>
 
       <section class="section" id="split" aria-labelledby="split-heading">
