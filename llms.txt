@@ -4,7 +4,7 @@
 
 The Norns server, written in Elixir, records events and sends tasks to workers over WebSocket. Your workers make model calls, run tools, and keep the API keys. Python and Elixir SDKs are available, and workers in other languages can use the documented protocol.
 
-Norns rebuilds run state from the event log after a restart. If a worker disconnects, Norns can queue the pending task and resend it when another eligible worker connects. A resent task carries the same idempotency key. To prevent a duplicate external effect, the destination must honor that key. Norns supports a single node backed by Postgres.
+Norns rebuilds run state from the event log after a restart. If a worker disconnects, Norns can queue the pending task and resend it when another eligible worker connects. A resent task carries the same idempotency key. To prevent a duplicate external effect, the destination must honor that key. Norns supports a single node backed by Postgres. You can self-host it or use Norns Cloud, a managed version that is in early access (waitlist at https://cloud.nornscode.com/).
 
 A run can wait for a timer, a reply, or another agent. The event log records requests, responses, tool calls, retries, and replies. The run API can inspect those events, retry a run, or fork one from a past step. See the architecture and API spec for details.
 

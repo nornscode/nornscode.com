@@ -134,7 +134,7 @@
           </p>
           <p class="hero__workers">Your workers, written in any language and running in your infrastructure, make the model calls, run the tools, and store the keys. Norns orchestrates.</p>
           <div class="links">
-            <a class="primary" href="#setup-heading">Quickstart</a>
+            <a class="primary" href="#setup-heading">Get started</a>
             <a href="https://github.com/nornscode/norns">View on GitHub</a>
           </div>
         </div>
@@ -210,57 +210,44 @@
         </div>
       </section>
 
-      <section class="section" aria-labelledby="setup-heading">
+      <section class="section" id="deploy" aria-labelledby="setup-heading">
         <div class="wrap content">
-          <h2 id="setup-heading">Run an agent locally</h2>
-          <p>Use Homebrew to install the CLI and uv to run the Python worker.</p>
-          <div class="panel setup">
-            <pre><code id="setup-commands">brew install nornscode/tap/nornsctl
+          <h2 id="setup-heading">Managed or self-hosted</h2>
+          <p>You can run Norns on your own servers or use Norns Cloud. Either way, your workers run in your infrastructure and keep your API keys.</p>
+          <div class="deploy">
+            <article class="panel deploy__option">
+              <h3>Norns Cloud</h3>
+              <p>We run the Norns server and its Postgres database. Your workers connect to it over an outbound WebSocket, and you use the same API, SDKs, and dashboard.</p>
+              <p>Norns Cloud is in early access.</p>
+              <div class="links">
+                <a class="primary" href="https://cloud.nornscode.com/">Join the waitlist</a>
+              </div>
+              <p class="deploy__note">Sign in with Google, GitHub, or email to join. We will contact you when your account is ready.</p>
+            </article>
+            <article class="panel deploy__option">
+              <h3>Self-hosted</h3>
+              <p>Norns is open source under the MIT license and runs as a single node backed by Postgres. To try it locally, install the CLI with Homebrew and run the Python worker with uv.</p>
+              <div class="panel setup">
+                <pre><code id="setup-commands">brew install nornscode/tap/nornsctl
 nornsctl dev
 nornsctl new my-agent
 cd my-agent
 uv sync
 uv run my-agent-worker</code></pre>
-            <button class="install__copy" type="button" data-copy-target="#setup-commands" aria-label="Copy setup commands">
-              <span class="install__copy-default" aria-hidden="true">Copy</span>
-              <span class="install__copy-done" aria-hidden="true">Copied</span>
-            </button>
+                <button class="install__copy" type="button" data-copy-target="#setup-commands" aria-label="Copy setup commands">
+                  <span class="install__copy-default" aria-hidden="true">Copy</span>
+                  <span class="install__copy-done" aria-hidden="true">Copied</span>
+                </button>
+              </div>
+              <p>Once the worker connects, the <a href="https://github.com/nornscode/norns-hello-agent">Hello agent example</a> shows how to send a message and inspect the run.</p>
+              <div class="links">
+                <a href="https://github.com/nornscode/norns#get-started">Full quickstart</a>
+                <a href="https://github.com/nornscode/norns#self-hosting-accounts-and-keys">Self-hosting</a>
+                <a href="https://github.com/nornscode/norns-sdk-python">Python SDK</a>
+                <a href="https://github.com/nornscode/nornsctl">CLI reference</a>
+              </div>
+            </article>
           </div>
-          <p>Once the worker connects, the <a href="https://github.com/nornscode/norns-hello-agent">Hello agent example</a> shows how to send a message and inspect the run.</p>
-          <div class="links">
-            <a href="https://github.com/nornscode/norns#get-started">Full quickstart</a>
-            <a href="https://github.com/nornscode/norns-sdk-python">Python SDK</a>
-            <a href="https://github.com/nornscode/norns-sdk-elixir">Elixir SDK</a>
-            <a href="https://github.com/nornscode/nornsctl">CLI reference</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="system-heading" aria-labelledby="architecture-heading">
-        <div class="wrap content">
-          <h2 id="architecture-heading">How runs survive</h2>
-          <ol class="run-steps" id="log-heading">
-            <li>Norns saves each message to the run’s durable event log.</li>
-            <li>Your worker runs the tool. Norns logs the result and reuses the same idempotency key on retries.</li>
-            <li>After a restart or a long wait for a timer or reply, the run resumes from its last checkpoint.</li>
-          </ol>
-          <figure class="panel run-trace run-trace--standalone" data-reminder-demo>
-            <figcaption>
-              <strong>Run 198 · Schedule a payment</strong>
-              <span>Example run, shown at accelerated speed</span>
-            </figcaption>
-            <ol aria-label="Run events">
-              <li data-reminder-step><code>Day 1</code><span>Run 198 starts. Norns saves a timer for three weeks from now.</span></li>
-              <li data-reminder-step><code>+3 weeks</code><span>The timer fires. The agent wakes and requests a payment.</span></li>
-              <li data-reminder-step><code>Worker A</code><span>The payment service accepts the charge. The worker crashes before reporting the result.</span></li>
-              <li data-reminder-step><code>Worker B</code><span>A new worker connects. Norns resends the pending tool call with the same idempotency key.</span></li>
-              <li data-reminder-step><code>Complete</code><span>The payment service returns the original receipt. Norns records it. One charge, one completed run.</span></li>
-            </ol>
-            <div class="panel-foot reminder__controls" hidden>
-              <button type="button" data-reminder-play>Replay</button>
-            </div>
-          </figure>
-          <a href="https://github.com/nornscode/norns/blob/main/docs/architecture.md">Read the architecture</a>
         </div>
       </section>
 
