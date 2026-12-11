@@ -104,7 +104,7 @@ code {
   margin-inline: auto;
 }
 
-.hero--home h1, .content {
+.hero--home h1 {
   max-width: 50rem;
 }
 
@@ -407,7 +407,7 @@ code {
 }
 
 .content > * {
-  max-width: 100%;
+  max-width: min(100%, 50rem);
 }
 
 .run-steps {
