@@ -156,6 +156,76 @@
         </div>
       </section>
 
+      <section class="section" id="split" aria-labelledby="split-heading">
+        <div class="wrap split">
+          <div class="split__intro">
+            <h2 id="split-heading">Norns orchestrates. Your workers do the work.</h2>
+            <p>
+              Workers run in your own infrastructure and dial out to Norns over a WebSocket.
+              They register their tools, make the model calls, and hold every API key.
+              Norns only keeps the run: its event log, timers, retries, and what to dispatch next.
+            </p>
+          </div>
+
+          <figure class="arch" aria-label="Norns sends tasks to workers in your infrastructure; workers hold the keys and return results">
+            <div class="arch__norns">
+              <div class="arch__head">
+                <strong>Norns</strong>
+                <span>Self-hosted or Norns Cloud</span>
+              </div>
+              <ul class="arch__duties">
+                <li>Durable event log for every run</li>
+                <li>Timers, waits, and human replies</li>
+                <li>Retries with idempotency keys</li>
+                <li>Schedules and triggers</li>
+                <li>Crash recovery and replay</li>
+              </ul>
+              <ul class="arch__nots" aria-label="What Norns never holds">
+                <li>No LLM or API keys</li>
+                <li>No tool code</li>
+                <li>No inbound access to your network</li>
+              </ul>
+            </div>
+
+            <div class="arch__wire" aria-hidden="true">
+              <span class="arch__msg arch__msg--out">tasks</span>
+              <span class="arch__line"></span>
+              <span class="arch__msg arch__msg--in">results</span>
+              <span class="arch__dial">Workers connect outbound</span>
+            </div>
+
+            <div class="arch__infra">
+              <div class="arch__head">
+                <strong>Your infrastructure</strong>
+                <span>Keys never leave it</span>
+              </div>
+              <ul class="arch__workers">
+                <li class="arch__worker">
+                  <h3>Python worker <span>LLM</span></h3>
+                  <p class="arch__keys"><code>ANTHROPIC_API_KEY</code><code>OPENAI_API_KEY</code></p>
+                  <p class="arch__tools">Calls Claude or GPT for each step</p>
+                </li>
+                <li class="arch__worker">
+                  <h3>TypeScript worker <span>tools</span></h3>
+                  <p class="arch__keys"><code>SLACK_BOT_TOKEN</code><code>GITHUB_TOKEN</code></p>
+                  <p class="arch__tools"><code>post_message</code> <code>open_issue</code></p>
+                </li>
+                <li class="arch__worker">
+                  <h3>Elixir worker <span>tools</span></h3>
+                  <p class="arch__keys"><code>STRIPE_API_KEY</code><code>DATABASE_URL</code></p>
+                  <p class="arch__tools"><code>charge_card</code> <code>lookup_order</code></p>
+                </li>
+                <li class="arch__worker">
+                  <h3>Sandbox worker <span>tools</span></h3>
+                  <p class="arch__keys"><code>DAYTONA_API_KEY</code></p>
+                  <p class="arch__tools"><code>provision_environment</code> <code>run_tests</code></p>
+                </li>
+              </ul>
+            </div>
+          </figure>
+        </div>
+      </section>
+
       <section class="section" aria-labelledby="setup-heading">
         <div class="wrap content">
           <h2 id="setup-heading">Run an agent locally</h2>
