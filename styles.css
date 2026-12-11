@@ -104,14 +104,43 @@ code {
   margin-inline: auto;
 }
 
-.hero--home {
-  align-items: center;
+.hero-stage {
+  position: relative;
+  overflow: hidden;
 }
 
 .hero__roots {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: clamp(18rem, 34vw, 28rem);
+  height: 100%;
+  display: block;
+}
+
+.hero--home {
+  position: relative;
+  display: block;
+  min-height: clamp(30rem, 44vw, 38rem);
+  pointer-events: none;
+}
+
+.hero--home > div {
+  max-width: 34rem;
+  pointer-events: auto;
+}
+
+.hero__stats {
+  margin-top: 1.5rem;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 52rem) {
+  .hero.hero--home {
+    min-height: 0;
+    padding-bottom: 22rem;
+  }
 }
 
 .nav, .section, .footer {
@@ -496,11 +525,10 @@ pre.panel {
 .split__intro {
   display: grid;
   gap: 1rem;
-  max-width: 50rem;
 }
 
 .split__intro p {
-  max-width: 62ch;
+  max-width: none;
   color: var(--muted);
 }
 
