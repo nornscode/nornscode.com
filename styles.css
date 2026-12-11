@@ -104,8 +104,8 @@ code {
   margin-inline: auto;
 }
 
-.hero--home h1 {
-  max-width: 50rem;
+.hero--home .run-trace {
+  margin-top: 0;
 }
 
 .nav, .section, .footer {
@@ -198,10 +198,6 @@ code {
   align-items: start;
   gap: clamp(1.75rem, 5vw, 4rem);
   padding-block: clamp(2.5rem, 7vw, 6rem);
-}
-
-.hero--home {
-  display: block;
 }
 
 .run-trace {
