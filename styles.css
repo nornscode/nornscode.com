@@ -882,3 +882,64 @@ pre.panel {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+.waitlist {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.waitlist__label {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.waitlist__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.waitlist__row input {
+  flex: 1 1 14rem;
+  min-width: 0;
+  padding: 0.48rem 0.7rem;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+}
+
+.waitlist__row input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+
+.waitlist__row .primary {
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.waitlist__row .primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.waitlist__trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.waitlist.is-done .waitlist__row,
+.waitlist.is-done .waitlist__label {
+  display: none;
+}
+
+.waitlist.is-done [data-waitlist-status] {
+  color: var(--fg);
+}
