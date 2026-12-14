@@ -36,6 +36,32 @@
     });
   });
 
+  // ------------------------- Waitlist form -------------------------
+
+  document.querySelectorAll("[data-waitlist]").forEach((form) => {
+    const status = form.querySelector("[data-waitlist-status]");
+    const button = form.querySelector("button[type=submit]");
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      try {
+        const res = await fetch(form.action, { method: "POST", body: new URLSearchParams(new FormData(form)) });
+        if (res.ok) {
+          form.classList.add("is-done");
+          status.textContent = "Thanks. You are on the waitlist. We will contact you when your account is ready.";
+        } else if (res.status === 422) {
+          status.textContent = "That email address does not look right.";
+        } else {
+          status.textContent = "Something went wrong. Please try again later.";
+        }
+      } catch {
+        status.textContent = "Something went wrong. Please try again later.";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  });
+
   document.querySelectorAll("[data-demo-deck]").forEach((deck) => {
     const cards = [...deck.querySelectorAll("[data-reminder-demo]")];
     const controls = deck.querySelector(".demo-deck__controls");

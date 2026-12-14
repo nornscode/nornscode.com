@@ -69,7 +69,7 @@
     />
 
     <link rel="icon" href="/assets/norns-logo.png" type="image/png" />
-    <link rel="stylesheet" href="/styles.css?v=persistent-2" />
+    <link rel="stylesheet" href="/styles.css?v=waitlist-1" />
 
     <!-- Privacy-friendly analytics by Plausible -->
     <script
@@ -221,10 +221,15 @@
             <article class="panel deploy__option">
               <h3>Norns Cloud</h3>
               <p>We run the Norns server and database for you. Norns Cloud is in early access.</p>
-              <div class="links">
-                <a class="primary" href="https://cloud.nornscode.com/">Join the waitlist</a>
-              </div>
-              <p class="deploy__note">Sign in to join. We will contact you when your account is ready.</p>
+              <form class="waitlist" action="https://cloud.nornscode.com/api/v1/public/waitlist" method="post" data-waitlist>
+                <label class="waitlist__label" for="waitlist-email">Email</label>
+                <div class="waitlist__row">
+                  <input id="waitlist-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+                  <button class="primary" type="submit">Join the waitlist</button>
+                </div>
+                <input class="waitlist__trap" name="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" />
+                <p class="deploy__note" data-waitlist-status role="status">We will contact you when your account is ready.</p>
+              </form>
             </article>
             <article class="panel deploy__option">
               <h3>Self-hosted</h3>
@@ -285,6 +290,6 @@ uv run my-agent-worker</code></pre>
       </div>
     </footer>
 
-    <script src="/script.js?v=persistent-2" defer></script>
+    <script src="/script.js?v=waitlist-1" defer></script>
   </body>
 </html>
