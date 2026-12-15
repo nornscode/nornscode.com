@@ -960,15 +960,15 @@ pre.panel {
   font-size: 0.9375rem;
 }
 
-/* Placeholder slot for the architecture visualization */
+/* Animated Mimir mark */
 .mimir-visual {
-  display: grid;
-  place-items: center;
-  min-height: 18rem;
-  border: 1px dashed var(--line);
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: 0.8rem;
+  width: min(100%, 34rem);
+  margin-inline: auto;
+}
+
+.mimir-visual mimir-agent {
+  --mimir-ink: var(--fg);
+  --mimir-accent: var(--accent);
 }
 
 /* Walkthrough: steps on the left, event log on the right */

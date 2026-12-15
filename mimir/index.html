@@ -60,7 +60,7 @@
     <meta name="twitter:image:alt" content="Mimir answers a follow-up in a Slack thread." />
 
     <link rel="icon" href="/assets/norns-logo.png" type="image/png" />
-    <link rel="stylesheet" href="/styles.css?v=mimir-1" />
+    <link rel="stylesheet" href="/styles.css?v=mimir-2" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -132,14 +132,9 @@
             </p>
           </div>
 
-          <!--
-            Slot for the Mimir architecture visualization (built separately).
-            Replace this placeholder with the figure. It sits full width under
-            the section intro, like the orchestrator/worker diagram on the home page.
-          -->
-          <div class="mimir-visual" data-mimir-visual role="img" aria-label="Mimir architecture diagram (coming soon)">
-            <span>Architecture visualization</span>
-          </div>
+          <figure class="mimir-visual">
+            <mimir-agent demo></mimir-agent>
+          </figure>
         </div>
       </section>
 
@@ -403,5 +398,6 @@ cp .env.example .env</code></pre>
 
     <script src="/script.js?v=waitlist-1" defer></script>
     <script src="/mimir/mimir.js?v=1" defer></script>
+    <script type="module" src="/assets/mimir-agent.js?v=1"></script>
   </body>
 </html>
