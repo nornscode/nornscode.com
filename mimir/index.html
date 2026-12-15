@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Mimir — Project questions in Slack</title>
+    <title>Mimir — How a Norns agent works</title>
     <meta
       name="description"
-      content="Mimir searches connected GitHub repositories and pages to answer project questions in Slack. Norns saves each thread’s history."
+      content="Mimir is the Norns reference agent: a Slack bot that answers project questions. Follow one question through Slack, the worker, Norns, and its tools."
     />
     <meta name="color-scheme" content="dark light" />
     <meta name="theme-color" content="#0b0d10" media="(prefers-color-scheme: dark)" />
@@ -40,10 +40,10 @@
     <meta property="og:site_name" content="Norns" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:url" content="https://nornscode.com/mimir/" />
-    <meta property="og:title" content="Mimir — Project questions in Slack" />
+    <meta property="og:title" content="Mimir — How a Norns agent works" />
     <meta
       property="og:description"
-      content="Mimir searches connected GitHub repositories and pages to answer project questions in Slack. Norns saves each thread’s history."
+      content="Mimir is the Norns reference agent: a Slack bot that answers project questions. Follow one question through Slack, the worker, Norns, and its tools."
     />
     <meta property="og:image" content="https://nornscode.com/assets/og-mimir.png" />
     <meta property="og:image:width" content="1200" />
@@ -51,16 +51,16 @@
     <meta property="og:image:alt" content="Mimir answers a follow-up in a Slack thread." />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Mimir — Project questions in Slack" />
+    <meta name="twitter:title" content="Mimir — How a Norns agent works" />
     <meta
       name="twitter:description"
-      content="Mimir searches connected GitHub repositories and pages to answer project questions in Slack. Norns saves each thread’s history."
+      content="Mimir is the Norns reference agent: a Slack bot that answers project questions. Follow one question through Slack, the worker, Norns, and its tools."
     />
     <meta name="twitter:image" content="https://nornscode.com/assets/og-mimir.png" />
     <meta name="twitter:image:alt" content="Mimir answers a follow-up in a Slack thread." />
 
     <link rel="icon" href="/assets/norns-logo.png" type="image/png" />
-    <link rel="stylesheet" href="/styles.css?v=waitlist-1" />
+    <link rel="stylesheet" href="/styles.css?v=mimir-1" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -98,15 +98,18 @@
     <main id="main">
       <section class="wrap hero">
         <div>
-          <h1>Mimir answers project questions in Slack</h1>
+          <p class="eyebrow">Reference implementation</p>
+          <h1>How Mimir works</h1>
           <p class="lede">
-            Mimir searches the GitHub repositories and pages you connect and
-            links to the sources it used. Each Slack thread keeps its history
-            when the worker restarts.
+            Mimir is a Slack bot that answers questions about your project from
+            its GitHub repositories, pages, and its own memory. It is also the
+            reference agent for Norns: small enough to read in an afternoon, and
+            it runs in production. This page follows one question through it.
           </p>
           <div class="links">
-            <a class="primary" href="#setup-heading">Run Mimir locally</a>
+            <a class="primary" href="#walkthrough-heading">Follow a question</a>
             <a href="https://github.com/nornscode/norns-mimir-agent">Mimir source</a>
+            <a href="#setup-heading">Run it locally</a>
           </div>
         </div>
 
@@ -117,24 +120,244 @@
         </figure>
       </section>
 
-      <section class="section" id="how-heading" aria-labelledby="behavior-heading">
+      <section class="section" aria-labelledby="parts-heading">
+        <div class="wrap split">
+          <div class="split__intro">
+            <h2 id="parts-heading">The parts</h2>
+            <p>
+              Mimir is one Python process. It holds the Slack tokens, the
+              Anthropic key, and the tool code. Norns holds the state: each
+              thread’s conversation, every run’s event log, and what to do next.
+              Neither side calls the other’s APIs on its behalf.
+            </p>
+          </div>
+
+          <!--
+            Slot for the Mimir architecture visualization (built separately).
+            Replace this placeholder with the figure. It sits full width under
+            the section intro, like the orchestrator/worker diagram on the home page.
+          -->
+          <div class="mimir-visual" data-mimir-visual role="img" aria-label="Mimir architecture diagram (coming soon)">
+            <span>Architecture visualization</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="walkthrough-heading">
+        <div class="wrap walk" data-walk>
+          <div class="walk__intro">
+            <h2 id="walkthrough-heading">Follow one question</h2>
+            <p>
+              Someone mentions <code>@Mimir</code> in a thread and asks
+              “How does Norns recover after a crash?” Here is every hop, and
+              what Norns writes to the run’s event log along the way.
+            </p>
+          </div>
+
+          <div class="walk__body">
+            <ol class="walk__steps" data-walk-steps>
+              <li data-step="1">
+                <h3><span>1</span> The message arrives</h3>
+                <p>
+                  The Slack adapter gets the mention over Socket Mode, adds a
+                  🤔 reaction, and prefixes the text with the channel’s project:
+                  <code>[channel_id=C08…, project=norns]</code>.
+                </p>
+              </li>
+              <li data-step="2">
+                <h3><span>2</span> It goes to Norns, keyed by thread</h3>
+                <p>
+                  The adapter calls <code>send_message("mimir-agent", …)</code>
+                  with <code>conversation_key="slack:C08…:1734…"</code>.
+                  Norns finds that thread’s conversation, or starts one, and
+                  starts a run.
+                </p>
+              </li>
+              <li data-step="3">
+                <h3><span>3</span> Norns asks for an LLM step</h3>
+                <p>
+                  Norns sends the worker the history and the tools Mimir is
+                  allowed to use. The worker calls Claude, which answers with
+                  tool calls instead of text.
+                </p>
+              </li>
+              <li data-step="4">
+                <h3><span>4</span> The worker runs the tools</h3>
+                <p>
+                  <code>search_memory</code> does a cosine search in pgvector.
+                  <code>search_github</code> and <code>read_github_file</code>
+                  read the repository, truncated at 8,000 bytes. Each result
+                  goes back to Norns before the next step, so the log always
+                  knows how far the run got.
+                </p>
+              </li>
+              <li data-step="5">
+                <h3><span>5</span> Claude answers and the run completes</h3>
+                <p>
+                  With the results in context, Claude writes a short answer
+                  with citations. <code>send_message</code> returns it; the
+                  adapter converts Markdown to Slack mrkdwn and replies in the
+                  thread.
+                </p>
+              </li>
+              <li data-step="6">
+                <h3><span>6</span> A follow-up picks up the thread</h3>
+                <p>
+                  “What about idempotency?” uses the same conversation key, so
+                  Norns starts the next run with the earlier turns already in
+                  context. The Mimir process keeps no chat state of its own.
+                </p>
+              </li>
+            </ol>
+
+            <div class="walk__side">
+              <div class="walk__controls" data-walk-controls hidden>
+                <button type="button" data-walk-prev>Previous</button>
+                <span data-walk-status role="status"></span>
+                <button type="button" data-walk-next>Next</button>
+              </div>
+              <figure class="panel walk__log">
+                <figcaption>
+                  <strong>Run event log</strong>
+                  <span>Abbreviated. See it for a real run with <code>nornsctl runs events &lt;id&gt;</code>.</span>
+                </figcaption>
+                <ol class="evlog">
+                  <li data-at="2"><b>run_started</b> <span>“How does Norns recover after a crash?”</span></li>
+                  <li data-at="3"><b>llm_request</b> <span>step 1 · 21 tools</span></li>
+                  <li data-at="3"><b>llm_response</b> <span>tool_calls: installation_status, search_memory</span></li>
+                  <li data-at="4"><b>tool_call</b> <span>installation_status</span></li>
+                  <li data-at="4"><b>tool_result</b> <span>ready</span></li>
+                  <li data-at="4"><b>tool_call</b> <span>search_memory</span></li>
+                  <li data-at="4"><b>tool_result</b> <span>2 facts · relevance 0.71</span></li>
+                  <li data-at="4"><b>tool_call</b> <span>search_github “crash recovery”</span></li>
+                  <li data-at="4"><b>tool_result</b> <span>docs/architecture.md, …</span></li>
+                  <li data-at="4"><b>checkpoint_saved</b> <span>step 2</span></li>
+                  <li data-at="5"><b>llm_request</b> <span>step 2</span></li>
+                  <li data-at="5"><b>llm_response</b> <span>finish_reason: stop</span></li>
+                  <li data-at="5"><b>run_completed</b></li>
+                  <li data-at="6" class="evlog__next"><b>run_started</b> <span>next run, same conversation</span></li>
+                </ol>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="crash-heading">
+        <div class="wrap split">
+          <div class="split__intro">
+            <h2 id="crash-heading">When the worker dies mid-run</h2>
+            <p>
+              Deploys, evictions, and crashes happen in the middle of runs.
+              Because the state lives in the event log, Mimir doesn’t need any
+              recovery code of its own. Tools that change something, like
+              <code>remember</code>, are marked <code>side_effect=True</code>,
+              so Norns gives each call a fixed idempotency key.
+            </p>
+          </div>
+
+          <figure class="crash" aria-label="Timeline of a run surviving a worker restart">
+            <ol class="crash__lanes">
+              <li class="crash__lane">
+                <h3>Worker A</h3>
+                <p>Runs <code>remember("deploy_day", …)</code> and writes the row to Postgres.</p>
+                <p>Saves the result under the call’s key on disk.</p>
+                <p class="crash__x">Process killed before the result reaches Norns.</p>
+              </li>
+              <li class="crash__lane crash__lane--norns">
+                <h3>Norns</h3>
+                <p>Sees the WebSocket close. The run stays where the log says it is, with one tool call pending.</p>
+                <p>Re-dispatches the pending call, with the same idempotency key, to the next worker that connects.</p>
+                <p>Logs <code>tool_duplicate</code> and continues from the last checkpoint.</p>
+              </li>
+              <li class="crash__lane">
+                <h3>Worker B</h3>
+                <p>Connects and registers the same tools.</p>
+                <p>Finds the key in its completed calls and returns the saved result without writing again.</p>
+                <p>Runs the next LLM step. The Slack user sees one answer.</p>
+              </li>
+            </ol>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="tools-heading">
         <div class="wrap content">
-          <h2 id="behavior-heading">How a Slack thread survives a restart</h2>
+          <h2 id="tools-heading">What Mimir can do</h2>
           <p>
-            A Python worker receives Slack messages and sends them to Norns.
-            Norns saves the conversation using the Slack channel and thread IDs.
-            A new worker can pick up that conversation and answer the next message.
+            Tools are plain Python functions with the SDK’s <code>@tool</code>
+            decorator, grouped into packs. Mimir registers an
+            <code>allowed_tools</code> list, so Norns won’t offer it tools from
+            other workers in the same account, like a coding agent’s
+            <code>bash</code>.
           </p>
-          <p>
-            Mimir searches sources when someone asks a question. It also stores
-            facts explicitly shared with “remember this” in Postgres and can
-            look them up in later conversations.
+          <div class="packs">
+            <article class="panel pack">
+              <h3>memory</h3>
+              <p>Facts people tell it to remember, searched by meaning.</p>
+              <ul><li><code>remember</code><em>side effect</em></li><li><code>search_memory</code></li></ul>
+            </article>
+            <article class="panel pack">
+              <h3>github</h3>
+              <p>Code search, files, PRs, issues, and release notes over the API.</p>
+              <ul><li><code>search_github</code></li><li><code>read_github_file</code></li><li><code>read_github_pr</code></li><li><code>list_github_issues</code></li><li><code>draft_release_notes</code></li></ul>
+            </article>
+            <article class="panel pack">
+              <h3>web &amp; figma</h3>
+              <p>Pages fetched on demand, and text from Figma files.</p>
+              <ul><li><code>read_url</code></li><li><code>read_figma_file</code></li><li><code>read_figma_node</code></li></ul>
+            </article>
+            <article class="panel pack">
+              <h3>setup</h3>
+              <p>Onboarding in chat: name the project, connect its sources.</p>
+              <ul><li><code>connect_source</code><em>side effect</em></li><li><code>list_sources</code></li><li><code>set_channel_project</code><em>side effect</em></li></ul>
+            </article>
+          </div>
+          <p class="note">
+            Text bound for memory is screened for prompt injection first, since
+            whatever is stored ends up back in future prompts.
           </p>
-          <p>
-            The same worker runs a scheduled agent that proposes work in Slack.
-            Norns saves the pending question, so you can reply the next day
-            even if the worker has been redeployed.
-          </p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="steward-heading">
+        <div class="wrap split">
+          <div class="split__intro">
+            <h2 id="steward-heading">A second agent that waits</h2>
+            <p>
+              The same worker also serves the steward. Once a day it reviews the
+              Norns repositories, posts one proposal in Slack, and calls
+              <code>ask_human</code>. The run waits in Norns, not in the Mimir
+              process, so a redeploy doesn’t lose it and a reply the next day
+              continues the same run. The steward has no write tools; approved
+              work goes to a coding agent through <code>launch_agent</code>.
+            </p>
+          </div>
+
+          <figure class="stew" aria-label="The steward's daily cycle">
+            <ol>
+              <li><span class="stew__tag">Norns</span><strong>Cron trigger</strong><span>Starts a run of <code>norns-steward</code> each morning.</span></li>
+              <li><span class="stew__tag">Worker</span><strong>Survey</strong><span>Issues, PRs, commits, and memory of past proposals.</span></li>
+              <li class="stew__park"><span class="stew__tag">Norns</span><strong>ask_human</strong><span>The run parks. No process holds it open.</span></li>
+              <li><span class="stew__tag">Slack</span><strong>Proposal and reply</strong><span>A bridge posts the question and routes the thread reply back to the run.</span></li>
+              <li><span class="stew__tag">Norns</span><strong>launch_agent</strong><span>Hands approved items to the coding agent and reports back in the thread.</span></li>
+            </ol>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="code-heading">
+        <div class="wrap content">
+          <h2 id="code-heading">Where to read the code</h2>
+          <p>Start with the agent definition, then follow a Slack message in.</p>
+          <dl class="files panel">
+            <div><dt><a href="https://github.com/nornscode/norns-mimir-agent/blob/main/mimir_agent/worker.py">mimir_agent/worker.py</a></dt><dd>The <code>Agent</code> definition: system prompt, model, tool allow list, and retry policy.</dd></div>
+            <div><dt><a href="https://github.com/nornscode/norns-mimir-agent/blob/main/mimir_agent/slack_bot.py">mimir_agent/slack_bot.py</a></dt><dd>Slack events in, <code>send_message</code> with a thread key, reply out.</dd></div>
+            <div><dt><a href="https://github.com/nornscode/norns-mimir-agent/tree/main/mimir_agent/tools">mimir_agent/tools/</a></dt><dd>Every tool, one file per pack.</dd></div>
+            <div><dt><a href="https://github.com/nornscode/norns-mimir-agent/blob/main/mimir_agent/steward.py">mimir_agent/steward.py</a></dt><dd>The steward agent and its read-only tool list.</dd></div>
+            <div><dt><a href="https://github.com/nornscode/norns-mimir-agent/blob/main/mimir_agent/steward_bridge.py">mimir_agent/steward_bridge.py</a></dt><dd>Posts waiting runs to Slack and routes replies back.</dd></div>
+            <div><dt><a href="https://github.com/nornscode/norns-mimir-agent/blob/main/docs/design.md">docs/design.md</a></dt><dd>The design notes and current tradeoffs.</dd></div>
+          </dl>
         </div>
       </section>
 
@@ -158,6 +381,11 @@ cp .env.example .env</code></pre>
             repositories. Then start the worker.
           </p>
           <pre class="panel"><code>docker compose up</code></pre>
+          <p>
+            Invite <code>@Mimir</code> to a channel and mention it. It already
+            knows about Norns and itself, and it will walk you through connecting
+            your own repositories.
+          </p>
         </div>
       </section>
     </main>
@@ -174,5 +402,6 @@ cp .env.example .env</code></pre>
     </footer>
 
     <script src="/script.js?v=waitlist-1" defer></script>
+    <script src="/mimir/mimir.js?v=1" defer></script>
   </body>
 </html>
