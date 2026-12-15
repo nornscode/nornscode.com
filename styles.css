@@ -966,6 +966,17 @@ pre.panel {
   margin-inline: auto;
 }
 
+.mimir-visual--hero {
+  width: 100%;
+  max-width: 34rem;
+  margin: -1.5rem 0 0;
+  justify-self: center;
+}
+
+.mimir-shot {
+  width: min(100%, 34rem);
+}
+
 .mimir-visual mimir-agent {
   --mimir-ink: var(--fg);
   --mimir-accent: var(--accent);

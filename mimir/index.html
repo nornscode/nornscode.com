@@ -60,7 +60,7 @@
     <meta name="twitter:image:alt" content="Mimir answers a follow-up in a Slack thread." />
 
     <link rel="icon" href="/assets/norns-logo.png" type="image/png" />
-    <link rel="stylesheet" href="/styles.css?v=mimir-2" />
+    <link rel="stylesheet" href="/styles.css?v=mimir-3" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -113,10 +113,8 @@
           </div>
         </div>
 
-        <figure class="panel screenshot">
-          <img src="/assets/mimir-slack.png" width="906" height="894"
-            alt="A Slack user asks how Norns recovers after a crash, then follows up about idempotency. Mimir answers both in the same thread." />
-          <figcaption>Mimir answers a follow-up using the history Norns saved for the thread.</figcaption>
+        <figure class="mimir-visual mimir-visual--hero">
+          <mimir-agent demo></mimir-agent>
         </figure>
       </section>
 
@@ -132,8 +130,10 @@
             </p>
           </div>
 
-          <figure class="mimir-visual">
-            <mimir-agent demo></mimir-agent>
+          <figure class="panel screenshot mimir-shot">
+            <img src="/assets/mimir-slack.png" width="906" height="894"
+              alt="A Slack user asks how Norns recovers after a crash, then follows up about idempotency. Mimir answers both in the same thread." />
+            <figcaption>Mimir answers a follow-up using the history Norns saved for the thread.</figcaption>
           </figure>
         </div>
       </section>
